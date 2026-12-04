@@ -46,7 +46,8 @@ Na začetku vsake datoteke je metapodatkovni komentar:
 title: The UNESCO UNITWIN network
 key: about/network
 parent: news          (neobvezno; za strani, ki niso v meniju, npr. posamezne novice)
-layout: home          (neobvezno; home = brez naslovnega traku)
+layout: home          (neobvezno; home = brez naslovnega traku, section = ploščice podstrani)
+banner: /assets/img/organization/banner-contact.jpg   (neobvezno; lastna slika traku)
 -->
 <p>vsebina ...</p>
 ```
@@ -58,7 +59,7 @@ layout: home          (neobvezno; home = brez naslovnega traku)
 ## Ukazi
 
 ```powershell
-.\tools\build.ps1            # zgradi site/ in preveri notranje povezave
+.\tools\build.ps1 -Strict    # zgradi site/ in preveri notranje povezave in preusmeritve (kot Actions)
 .\tools\build.ps1 -Draft     # pokaže tudi še ne zgrajene elemente menija (sivo)
 powershell -ExecutionPolicy Bypass -File tools\serve.ps1 -Port 8081
 ```
@@ -68,7 +69,8 @@ powershell -ExecutionPolicy Bypass -File tools\serve.ps1 -Port 8081
 En razdelek = ena veja (`page/<razdelek>`) = en pull request, ki ga uporabnik pregleda.
 Pri vsakem razdelku prenesi vsebino SI in EN, slike v `src/assets/img/<razdelek>/`,
 PDF-je v `src/assets/files/` s smiselnim imenom. Stran preveri v predogledu (oba jezika, mobilno).
-`build.ps1` mora izpisati `Internal links: OK`, sicer PR v Actions pade.
+`build.ps1 -Strict` mora izpisati `Internal links: OK`, sicer PR v Actions pade.
+Preusmeritve starih naslovov (tudi PDF-jev `/files/pages/NNN`) so v `site.json` → `redirects`.
 
 ## Konvencije
 

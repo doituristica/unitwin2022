@@ -11,7 +11,7 @@ Cilj: statična, dvojezična arhivska kopija na GitHub Pages, povezana z domeno 
 | Repozitorij | [doituristica/unitwin2022](https://github.com/doituristica/unitwin2022) (javen) | |
 | URL-ji | Ohranimo obstoječe poti (`/si/about-us/`, `/en/programme/` …) | Stare povezave (Google, članki, e-pošta) bodo še naprej delovale. |
 | Videz | Podobna struktura: glava, logotip, meni s podmeniji, preklop SI/EN in noga | Kot ste predlagali: arhitektura ostane podobna. |
-| Oznaka arhiva | Tanek pas na vrhu vsake strani: »Arhiv konference, 16.–18. maj 2022« | Obiskovalec takoj vidi, da gre za zaključen dogodek. |
+| Oznaka arhiva | Tanek pas na vrhu vsake strani: »Arhiv konference, Portorož, 15.–20. maj 2022« | Obiskovalec takoj vidi, da gre za zaključen dogodek. |
 | Datoteke | PDF-ji iz `/files/pages/NNN` dobijo pravo ime (npr. `files/book-of-abstracts.pdf`) | Prenos je lepši, GitHub pa jih postreže s pravim tipom datoteke. |
 | Zunanji obrazci | Povezave na 123formbuilder, EasyChair in SharePoint odstranimo ali označimo kot neaktivne | Po konferenci nimajo več smisla in večinoma ne delujejo. |
 
@@ -19,20 +19,22 @@ Cilj: statična, dvojezična arhivska kopija na GitHub Pages, povezana z domeno 
 
 `SI` in `EN` sta pri vsakem razdelku ista vsebina v dveh jezikih. EN ima nekaj strani več.
 
-| # | Veja | Strani SI | Strani EN | Opombe |
+| # | Veja | Strani SI | Strani EN | Stanje |
 |---|---|---|---|---|
-| 0 | `setup` | – | – | Ogrodje: mape, CSS, glava, meni, noga, logotip, preklop jezika, stran 404, `CNAME` |
-| 1 | `page/home` | `/si` | `/en` | Ploščice in zadnje novice |
-| 2 | `page/about` | about-us + 5 podstrani | about + 5 podstrani | Mreža, O konferenci, Poziv, Zakaj UP, Teme. EN »Why the University of Primorska« na izvirniku vrne 404. |
-| 3 | `page/program` | research | programme | PDF-ji 641, 644, 645 (program, Book of Abstracts, navodila za moderatorje) |
-| 4 | `page/phd-workshop` | doktorska-delavnica + 618 | phd-workshop + 618 | |
-| 5 | ~~Oddaja / Submission~~ | – | – | **Preskočimo** (vaš predlog). Odstranimo jo iz menija. |
-| 6 | ~~Registracija~~ | – | – | **Predlog: preskočimo** (obrazec in kotizacije nimajo več smisla). Potrdite. |
-| 7 | `page/venue` | lokacija, cooperation, vizitka, namestitev | 268-venue, venue, accomodation, travel, info-for-participants | |
-| 8 | `page/organization` | 258-news + 4 podstrani | organization + 4 podstrani | Odbori, Kontakt, Sponzorji. EN »Many thanks to our sponsors« na izvirniku vrne 404. |
-| 9 | `page/partners` | covid-19-info-centre (= Partnerji) | partners- | Logotipi partnerjev prenesemo k sebi |
-| 10 | `page/news` | seznam + 4 novice | seznam + 7 novic | EN ima 3 novice več (2022–2025) |
-| 11 | `finish` | – | – | Preverjanje povezav, sitemap, preusmeritve za preskočene strani, končni pregled |
+| 0 | `setup` | – | – | ✅ Ogrodje: CSS, glava, meni, noga, preklop jezika, stran 404 |
+| 1 | `page/home` | `/si` | `/en` | ✅ PR #2 |
+| 2 | `page/about` | about-us + 4 podstrani | about + 4 podstrani | ✅ PR #3. »Zakaj UP« izpuščena (404 v obeh jezikih). |
+| 3 | `page/program` | research | programme | ✅ PR #4 |
+| 4 | `page/phd-workshop` | doktorska-delavnica | phd-workshop | ✅ PR #5. Podstrani 618 preusmerita na glavno stran. |
+| 5 | ~~Oddaja / Submission~~ | – | – | Preskočeno. Stari naslovi preusmerijo na Poziv k oddaji prispevkov. |
+| 6 | ~~Registracija~~ | – | – | Preskočeno. Stari naslovi preusmerijo na O konferenci. |
+| 7 | `page/venue` | lokacija, cooperation, namestitev | 268-venue, venue, accomodation, travel, info-for-participants | ✅ PR #6. Prazna »vizitka« in podvojena venue/venue preusmerita. |
+| 8 | `page/organization` | 258-news + 3 podstrani | organization + 3 podstrani | ✅ PR #7. Sponzorji izpuščeni (404 v obeh jezikih). |
+| 9 | `page/partners` | covid-19-info-centre (= Partnerji) | partners- | ✅ PR #8 |
+| 10 | `page/news` | seznam + 4 novice | seznam + 7 novic | ✅ PR #9 |
+| 11 | `finish` | – | – | Preusmeritve, sitemap, `-Strict` v Actions, navodila za domeno |
+
+Skupaj: 47 strani (SI 21, EN 26) in 18 preusmeritev, med njimi stari naslovi PDF-jev `/files/pages/NNN`.
 
 ## Delo po vejah (za vsak razdelek)
 
@@ -45,23 +47,35 @@ Cilj: statična, dvojezična arhivska kopija na GitHub Pages, povezana z domeno 
 
 Če datoteke ne morem dobiti (npr. SharePoint ali zaščiten PDF), jo zapišem v seznam **Manjkajoče datoteke** spodaj in vas prosim zanjo.
 
-## Objava in domena (na koncu)
+## Objava in domena
 
-1. Repozitorij → Settings → Pages → Deploy from branch `main` / root.
-2. V repozitoriju datoteka `CNAME` z izbrano domeno (npr. `unitwin2022.turistica.si`).
-3. Pri DNS ponudniku turistica.si dodate zapis **CNAME** `unitwin2022` → `<organizacija>.github.io`.
-4. V Pages vklopite **Enforce HTTPS**.
-5. Ko vse deluje na novi lokaciji, lahko staro gostovanje prekličete.
+Stran je objavljena na <https://doituristica.github.io/unitwin2022/>. Objavlja jo GitHub Actions
+(Settings → Pages → Source: **GitHub Actions**), zato datoteka `CNAME` v repozitoriju ni potrebna:
+domena se nastavi v nastavitvah Pages.
+
+Predlagana domena je kar dosedanja **`unitwin2022.turistica.si`**: vse stare povezave bodo delovale
+brez spremembe. Ko DNS zapis preklopite, ta naslov ne kaže več na staro gostovanje.
+
+1. **DNS** (kdor ureja turistica.si): zapis **CNAME** `unitwin2022` → `doituristica.github.io`
+   (namesto obstoječega zapisa A/CNAME za staro gostovanje).
+2. **GitHub**: repozitorij → Settings → Pages → Custom domain: `unitwin2022.turistica.si` → Save.
+   GitHub preveri DNS; to lahko traja nekaj minut do ene ure.
+3. Ko se pojavi potrdilo, vklopite **Enforce HTTPS**.
+4. Actions → »Gradnja in objava« → **Run workflow**. Gradnja sama prebere novo domeno:
+   povezave izgubijo predpono `/unitwin2022`, sitemap dobi nov naslov.
+5. Preverite nekaj starih povezav (npr. `/si/about-us/`, `/en/registration/`, `/files/pages/641`).
+6. Ko vse deluje, staro gostovanje prekličete.
+
+Priporočilo: v nastavitvah organizacije (Settings → Pages → Verified domains) preverite domeno
+`turistica.si`, da je nihče drug ne more uporabiti za svojo stran na GitHubu.
 
 ## Predpogoji na tem računalniku
 
-- Git in GitHub CLI še nista nameščena (GitHub Desktop je). Namestitev:
-  `winget install --id Git.Git -e` in `winget install --id GitHub.cli -e`
-- Nato `gh auth login` (prijavite se vi; jaz gesel ne vnašam).
-- Potrebna je pravica za ustvarjanje repozitorija v organizaciji.
+- Git in GitHub CLI (`winget install --id Git.Git -e`, `winget install --id GitHub.cli -e`), prijava z `gh auth login`.
+- PowerShell 5.1 (lokalno) ali 7 (Actions). Node in Python nista potrebna.
 
 ## Manjkajoče datoteke
 
-_(se dopolnjuje med delom)_
-
-- Oddaja: SharePoint povezavi (predloga PPT in datoteka) ter `/files/pages/608–610`. Niso potrebne, če Oddajo preskočimo.
+- Oddaja: SharePoint povezavi (predloga PPT in datoteka) ter `/files/pages/608–610`. Niso potrebne, ker je Oddaja preskočena.
+- Partnerji: logotipi Pomorskega muzeja Piran, Turističnega združenja Portorož in Save Turizem (manjkajo že na izvirniku).
+- Namestitev: logotipi hotelov z zunanjih strani niso preneseni (ostanejo fotografije hotelov).
