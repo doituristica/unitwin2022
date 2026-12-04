@@ -166,6 +166,37 @@ p { margin: 0 0 1em; }
 @media (max-width: 991px) { .section-tiles { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
 @media (max-width: 600px) { .section-tiles { grid-template-columns: 1fr; } }
 
+/* program: priloge v vrsti, plenarna zasedanja, zivljenjepisi */
+.files-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 2em; }
+.files-row .files { margin: 0; }
+.files-row .files h3 { font-size: 19px; }
+@media (max-width: 767px) { .files-row { grid-template-columns: 1fr; gap: 0; } }
+
+.session { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; margin: 0 0 30px; }
+.session-info p { margin-bottom: .7em; text-align: left; }
+.session-img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 0 30px; }
+.session .session-img { margin: 0; }
+.session-img.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.session-img.pair img { width: 100%; height: auto; display: block; }
+@media (max-width: 767px) { .session { grid-template-columns: 1fr; gap: 20px; } }
+
+details.bio { border: 1px solid var(--line); margin: 0 0 10px; background: #fff; }
+details.bio > summary {
+  cursor: pointer; list-style: none; padding: 14px 48px 14px 20px; position: relative;
+  font-family: var(--font-head); font-weight: 600; color: #fff; background: var(--blue);
+}
+details.bio > summary::-webkit-details-marker { display: none; }
+details.bio > summary::after {
+  content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; margin-top: -7px;
+  border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg); transition: transform .2s;
+}
+details.bio[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+details.bio > summary:hover, details.bio > summary:focus-visible { background: #0d6aa0; }
+details.bio > :not(summary) { margin-left: 20px; margin-right: 20px; }
+details.bio > summary + * { margin-top: 18px; }
+details.bio > :last-child { margin-bottom: 18px; }
+.content details.bio + h2 { margin-top: 2em; }
+
 /* seznam prilog */
 .files { margin: 2em 0; }
 .files h3 { margin-top: 0; }
