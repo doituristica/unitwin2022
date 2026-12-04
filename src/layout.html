@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+{{ALTERNATES}}
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="preload" href="/assets/fonts/open-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="{{BODYCLASS}}">
+<a class="skip" href="#main">{{SKIP}}</a>
+
+<header class="site-header">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <ul class="social">{{SOCIAL}}</ul>
+      <p class="archive-note">{{ARCHIVE}}</p>
+      <div class="lang">{{LANGSWITCH}}</div>
+    </div>
+  </div>
+  <div class="container header-main">
+    <a class="logo" href="{{HOME_URL}}" aria-label="{{SITE_TITLE}}">
+      <img src="/assets/img/logo-up.png" width="47" height="60" alt="Univerza na Primorskem">
+      <img src="/assets/img/logo-fts.png" width="54" height="60" alt="UP FTŠ Turistica">
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-button"><span aria-hidden="true"></span>{{MENU}}</label>
+    <nav class="main-nav" aria-label="{{MENU}}">
+      <ul>{{NAV}}</ul>
+    </nav>
+  </div>
+</header>
+
+{{BANNER}}
+<main id="main" class="{{MAINCLASS}}">
+{{CONTENT}}
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-logos">
+      <a href="https://www.upr.si/"><img src="/assets/img/logo-up.png" width="94" height="120" alt="Univerza na Primorskem" loading="lazy"></a>
+      <a href="https://www.turistica.si/"><img src="/assets/img/logo-fts.png" width="108" height="120" alt="UP FTŠ Turistica" loading="lazy"></a>
+    </div>
+    <address class="footer-address">{{ADDRESS}}</address>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>{{CREDIT}}</p>
+      <ul class="social">{{SOCIAL}}</ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

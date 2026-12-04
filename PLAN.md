@@ -7,7 +7,8 @@ Cilj: statična, dvojezična arhivska kopija na GitHub Pages, povezana z domeno 
 
 | Tema | Odločitev | Zakaj |
 |---|---|---|
-| Tehnologija | Čisti statični HTML + en CSS, brez gradnje (brez Jekylla, WordPressa ali Node) | Arhiv se ne bo več spreminjal. Stran se odpre kar iz mape in deluje na GitHub Pages brez nastavitev. |
+| Tehnologija | Statični HTML + en CSS. Kratka PowerShell skripta (`tools/build.ps1`) vsebino strani ovije v skupno glavo, meni in nogo. GitHub Actions jo ob vsakem mergu zgradi in objavi. | Brez Node, Pythona ali CMS. Enak pristop kot pri `doituristica/stoudio-turistica`. Meni je zapisan samo enkrat (`src/site.json`). |
+| Repozitorij | [doituristica/unitwin2022](https://github.com/doituristica/unitwin2022) (javen) | |
 | URL-ji | Ohranimo obstoječe poti (`/si/about-us/`, `/en/programme/` …) | Stare povezave (Google, članki, e-pošta) bodo še naprej delovale. |
 | Videz | Podobna struktura: glava, logotip, meni s podmeniji, preklop SI/EN in noga | Kot ste predlagali: arhitektura ostane podobna. |
 | Oznaka arhiva | Tanek pas na vrhu vsake strani: »Arhiv konference, 16.–18. maj 2022« | Obiskovalec takoj vidi, da gre za zaključen dogodek. |
@@ -22,13 +23,13 @@ Cilj: statična, dvojezična arhivska kopija na GitHub Pages, povezana z domeno 
 |---|---|---|---|---|
 | 0 | `setup` | – | – | Ogrodje: mape, CSS, glava, meni, noga, logotip, preklop jezika, stran 404, `CNAME` |
 | 1 | `page/home` | `/si` | `/en` | Ploščice in zadnje novice |
-| 2 | `page/about` | about-us + 5 podstrani | about + 5 podstrani | Mreža, O konferenci, Poziv, Zakaj UP, Teme |
+| 2 | `page/about` | about-us + 5 podstrani | about + 5 podstrani | Mreža, O konferenci, Poziv, Zakaj UP, Teme. EN »Why the University of Primorska« na izvirniku vrne 404. |
 | 3 | `page/program` | research | programme | PDF-ji 641, 644, 645 (program, Book of Abstracts, navodila za moderatorje) |
 | 4 | `page/phd-workshop` | doktorska-delavnica + 618 | phd-workshop + 618 | |
 | 5 | ~~Oddaja / Submission~~ | – | – | **Preskočimo** (vaš predlog). Odstranimo jo iz menija. |
 | 6 | ~~Registracija~~ | – | – | **Predlog: preskočimo** (obrazec in kotizacije nimajo več smisla). Potrdite. |
 | 7 | `page/venue` | lokacija, cooperation, vizitka, namestitev | 268-venue, venue, accomodation, travel, info-for-participants | |
-| 8 | `page/organization` | 258-news + 4 podstrani | organization + 4 podstrani | Odbori, Kontakt, Sponzorji |
+| 8 | `page/organization` | 258-news + 4 podstrani | organization + 4 podstrani | Odbori, Kontakt, Sponzorji. EN »Many thanks to our sponsors« na izvirniku vrne 404. |
 | 9 | `page/partners` | covid-19-info-centre (= Partnerji) | partners- | Logotipi partnerjev prenesemo k sebi |
 | 10 | `page/news` | seznam + 4 novice | seznam + 7 novic | EN ima 3 novice več (2022–2025) |
 | 11 | `finish` | – | – | Preverjanje povezav, sitemap, preusmeritve za preskočene strani, končni pregled |
