@@ -27,7 +27,9 @@
 param(
   [string]$BasePath = '',
   # -Draft: show menu items whose pages do not exist yet (greyed out), for review
-  [switch]$Draft
+  [switch]$Draft,
+  # -Strict: links to pages that are not built yet also fail the build
+  [switch]$Strict
 )
 
 $ErrorActionPreference = 'Stop'
@@ -182,18 +184,23 @@ function Build-Social {
 $socialHtml = Build-Social
 
 # --- link check and prefixing -------------------------------------------------------
-$script:brokenLinks = @()
+$script:brokenLinks = @()   # missing files - always an error
+$script:pendingLinks = @()  # links to /si/... or /en/... pages not built yet - error only with -Strict
 
 function Resolve-Links([string]$html, [string]$where) {
-  $rx = '(?<attr>\b(?:href|src)=")(?<url>/(?!/)[^"#?]*)(?<rest>[^"]*)"'
+  # href="/..."  src="/..."  url('/...')  url("/...")
+  $rx = '(?<pre>\b(?:href|src)="|url\([''"]?)(?<url>/(?!/)[^"''#?)]*)(?<rest>[^"'')]*)'
   return [regex]::Replace($html, $rx, {
     param($m)
     $u = $m.Groups['url'].Value
     if ($u -notmatch '/$' -and $byUrl.ContainsKey("$u/")) { $u = "$u/" }   # /en/news/x -> /en/news/x/
-    $ok = $byUrl.ContainsKey($u) -or $cfg.redirects.PSObject.Properties.Name -contains $u -or
+    $ok = $u -eq '/' -or $byUrl.ContainsKey($u) -or $cfg.redirects.PSObject.Properties.Name -contains $u -or
           (Test-Path -LiteralPath (Join-Path $out ($u.TrimStart('/') -replace '/', [IO.Path]::DirectorySeparatorChar)) -PathType Leaf)
-    if (-not $ok -and $u -ne '/') { $script:brokenLinks += "$where -> $u" }
-    return $m.Groups['attr'].Value + $BasePath + $u + $m.Groups['rest'].Value + '"'
+    if (-not $ok) {
+      if ($u -match '^/(si|en)/[^.]*$') { $script:pendingLinks += "$where -> $u" }
+      else { $script:brokenLinks += "$where -> $u" }
+    }
+    return $m.Groups['pre'].Value + $BasePath + $u + $m.Groups['rest'].Value
   })
 }
 
@@ -299,9 +306,17 @@ $si = @($pages | Where-Object Lang -eq 'si').Count
 $en = @($pages | Where-Object Lang -eq 'en').Count
 "Built $($pages.Count) pages (si: $si, en: $en), $nRedirects redirects -> $out"
 if ($BasePath) { "Base path: $BasePath" }
+$fail = $false
+if ($script:pendingLinks.Count) {
+  $u = @($script:pendingLinks | ForEach-Object { ($_ -split ' -> ')[1] } | Sort-Object -Unique)
+  "Links to pages not built yet: $($u.Count)"
+  $u | ForEach-Object { "  $_" }
+  if ($Strict) { $fail = $true }
+}
 if ($script:brokenLinks.Count) {
   Write-Warning "$($script:brokenLinks.Count) broken internal links:"
   $script:brokenLinks | Sort-Object -Unique | ForEach-Object { "  $_" }
-} else {
-  'Internal links: OK'
+  $fail = $true
 }
+if ($fail) { exit 1 }
+'Internal links: OK'
