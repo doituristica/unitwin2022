@@ -35,10 +35,8 @@ jobs:
 
       - name: Zgradi stran
         shell: pwsh
-        run: |
-          $out = ./tools/build.ps1 -BasePath '${{ steps.pages.outputs.base_path }}' 3>&1
-          $out
-          if ($out -match 'broken internal links') { Write-Error 'Najdene so pokvarjene notranje povezave.'; exit 1 }
+        # build.ps1 vrne izhodno kodo 1, ce najde pokvarjeno notranjo povezavo
+        run: ./tools/build.ps1 -BasePath '${{ steps.pages.outputs.base_path }}'
 
       - name: Zapakiraj mapo site/
         if: github.event_name != 'pull_request'

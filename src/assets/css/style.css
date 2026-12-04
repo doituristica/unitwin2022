@@ -160,6 +160,44 @@ p { margin: 0 0 1em; }
 .notice { border-left: 4px solid var(--blue); background: var(--bg-soft); padding: 14px 18px; margin: 0 0 2em; }
 .notfound p { margin-bottom: 1.4em; }
 
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- domača stran ---------- */
+.hero img { display: block; width: 100%; height: auto; }
+
+.quick-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; padding-top: 40px; padding-bottom: 40px; }
+.quick-links a {
+  display: flex; align-items: center; justify-content: center; text-align: center; min-height: 65px; padding: 16px 20px;
+  border: 1px solid var(--red); font-family: var(--font-head); font-size: 19px; font-weight: 600; color: var(--heading);
+  transition: background .2s, color .2s;
+}
+.quick-links a:hover, .quick-links a:focus { background: var(--red); color: #fff; text-decoration: none; }
+@media (max-width: 991px) { .quick-links { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+@media (max-width: 600px) { .quick-links { padding-top: 24px; padding-bottom: 24px; } .quick-links a { font-size: 16px; min-height: 54px; padding: 10px; } }
+
+.stats { position: relative; background: var(--navy) no-repeat center / cover; background-attachment: fixed; color: #fff; }
+.stats::before { content: ""; position: absolute; inset: 0; background: rgba(21, 26, 48, .8); }
+.stats-grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-top: 60px; padding-bottom: 60px; text-align: center; }
+.stats strong { display: block; font-family: var(--font-head); font-size: 35px; font-weight: 700; line-height: 1.2; }
+.stats span { display: block; padding-top: 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+@media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; } }
+@media (hover: none) { .stats { background-attachment: scroll; } }
+
+.section-title { text-align: center; font-size: 36px; font-weight: 700; color: #444; margin: 0 0 50px; padding-bottom: 20px; position: relative; }
+.section-title::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 60px; height: 3px; margin-left: -30px; background: var(--red); }
+
+.news-latest { padding-top: 80px; padding-bottom: 70px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.card { display: flex; flex-direction: column; }
+.card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.card-body { flex: 1; background: #f8f8f8; padding: 20px 30px 30px; }
+.card .date { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.card h3 { font-size: 22px; margin: 0; line-height: 1.35; }
+.card h3 a { color: #000; }
+.card h3 a:hover { color: var(--blue); text-decoration: none; }
+@media (max-width: 991px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } .section-title { font-size: 28px; } }
+
 /* ---------- noga ---------- */
 .site-footer { background: var(--navy); color: #fff; font-size: 15px; }
 .footer-top { display: flex; flex-wrap: wrap; gap: 40px 80px; align-items: center; padding-top: 60px; padding-bottom: 60px; }
