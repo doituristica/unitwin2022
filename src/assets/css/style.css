@@ -188,6 +188,17 @@ p { margin: 0 0 1em; }
 .content h3 + ul.plain, ul.plain { list-style: none; padding-left: 0; }
 ul.plain li { text-align: left; margin-bottom: .3em; }
 
+/* organizacija: odbori, kontakt */
+table.people { border-collapse: collapse; margin: 0 0 2.5em; min-width: min(100%, 560px); }
+table.people td { padding: 10px 24px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.people tr:first-child td { border-top: 1px solid var(--line); }
+@media (max-width: 600px) { table.people td { display: block; padding: 0; border: 0; } table.people tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); } table.people tr:first-child td { border-top: 0; } }
+.content ul.members li { text-align: left; margin-bottom: .35em; }
+.contact-card { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; align-items: start; margin: 1em 0 2em; }
+.contact-card img { display: block; width: 100%; height: auto; }
+.contact-card p { text-align: left; margin-bottom: .6em; }
+@media (max-width: 480px) { .contact-card { grid-template-columns: 1fr; } .contact-card img { max-width: 200px; } }
+
 /* program: priloge v vrsti, plenarna zasedanja, zivljenjepisi */
 .files-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 2em; }
 .files-row .files { margin: 0; }

@@ -84,7 +84,7 @@ foreach ($f in Get-ChildItem $pagesDir -Recurse -File -Filter '*.html') {
     Url = $url; Lang = $lang; File = $rel
     Title = $meta['title']; Key = $meta['key']; Parent = $meta['parent']
     Layout = $(if ($meta['layout']) { $meta['layout'] } else { 'page' })
-    Description = $meta['description']
+    Description = $meta['description']; Banner = $meta['banner']
     Body = $text.Substring($m.Index + $m.Length).Trim()
   }
 }
@@ -235,7 +235,8 @@ foreach ($p in $pages) {
 
   $banner = ''
   if (-not $isHome) {
-    $banner = "<section class=`"page-banner`"><div class=`"container`"><h1>$(Enc $p.Title)</h1>$(Build-Crumbs $p)</div></section>"
+    $bstyle = $(if ($p.Banner) { " style=`"background-image: url('$($p.Banner)')`"" } else { '' })
+    $banner = "<section class=`"page-banner`"$bstyle><div class=`"container`"><h1>$(Enc $p.Title)</h1>$(Build-Crumbs $p)</div></section>"
   }
 
   $other = Get-Counterpart $p

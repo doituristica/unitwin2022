@@ -73,8 +73,7 @@
       "children": [
         { "key": "organization/committee", "si": { "title": "Organizacijski odbor", "url": "/si/258-news/251-/" }, "en": { "title": "Organizing committee", "url": "/en/organization/organising-committee/" } },
         { "key": "organization/scientific", "si": { "title": "Programski odbor", "url": "/si/258-news/programski-odbor/" }, "en": { "title": "Scientific Committee", "url": "/en/organization/programme-committee/" } },
-        { "key": "organization/contact", "si": { "title": "Kontakt", "url": "/si/258-news/kontakt/" }, "en": { "title": "Contact", "url": "/en/organization/contact-/" } },
-        { "key": "organization/sponsors", "si": { "title": "Sponzorji", "url": "/si/258-news/sponzorji/" }, "en": { "title": "Many thanks to our sponsors", "url": "/en/organization/many-thanks-to-our-sponsors/" } }
+        { "key": "organization/contact", "si": { "title": "Kontakt", "url": "/si/258-news/kontakt/" }, "en": { "title": "Contact", "url": "/en/organization/contact-/" } }
       ]
     },
     {
