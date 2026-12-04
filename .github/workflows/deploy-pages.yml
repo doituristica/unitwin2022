@@ -26,12 +26,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Prevzemi repozitorij
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Pripravi Pages
         id: pages
         if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Zgradi stran
         shell: pwsh
@@ -42,7 +42,7 @@ jobs:
 
       - name: Zapakiraj mapo site/
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
@@ -56,4 +56,4 @@ jobs:
     steps:
       - name: Objavi
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
