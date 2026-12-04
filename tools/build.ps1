@@ -2,6 +2,8 @@
 #
 #   .\tools\build.ps1                     local build, links start at /
 #   .\tools\build.ps1 -BasePath /unitwin2022   for a GitHub project page
+#   .\tools\build.ps1 -SiteUrl https://unitwin2022.turistica.si -Strict
+#                                         also writes sitemap.xml and robots.txt
 #
 # Runs on Windows PowerShell 5.1 and on PowerShell 7 (GitHub Actions, Linux).
 # This file must stay ASCII: PowerShell 5.1 reads a .ps1 without BOM as ANSI.
@@ -18,6 +20,7 @@
 #                         layout: home            (optional; home = no title banner,
 #                                                  section = adds tiles to the child pages)
 #                         description: ...        (optional)
+#                         banner: /assets/img/x.jpg  (optional, own title banner image)
 #                         -->
 #   src\assets\         copied as is to site\assets\
 #
@@ -27,6 +30,8 @@
 
 param(
   [string]$BasePath = '',
+  # -SiteUrl: full public URL of the site (with base path); enables sitemap.xml
+  [string]$SiteUrl = '',
   # -Draft: show menu items whose pages do not exist yet (greyed out), for review
   [switch]$Draft,
   # -Strict: links to pages that are not built yet also fail the build
@@ -314,9 +319,28 @@ Write-Text (Join-Path $out 'index.html') $rootHtml
 $nRedirects = 0
 foreach ($r in $cfg.redirects.PSObject.Properties) {
   $from = $r.Name; $to = $BasePath + $r.Value
+  $target = Join-Path $out ($r.Value.TrimStart('/') -replace '/', [IO.Path]::DirectorySeparatorChar)
+  if (-not ((Test-Path $target -PathType Leaf) -or (Test-Path (Join-Path $target 'index.html')))) {
+    $script:brokenLinks += "redirect $from -> $($r.Value)"
+  }
   $stub = "<!DOCTYPE html><html><head><meta charset=`"utf-8`"><title>Redirect</title><link rel=`"canonical`" href=`"$to`"><meta http-equiv=`"refresh`" content=`"0; url=$to`"></head><body><a href=`"$to`">$to</a></body></html>"
   Write-Text (Join-Path $out (($from.TrimStart('/').TrimEnd('/') + '/index.html') -replace '/', [IO.Path]::DirectorySeparatorChar)) $stub
   $nRedirects++
+}
+
+# --- sitemap.xml and robots.txt (only when the public URL is known) -------------------
+if ($SiteUrl) {
+  $base = $SiteUrl.TrimEnd('/')
+  $sb = New-Object System.Text.StringBuilder
+  [void]$sb.AppendLine('<?xml version="1.0" encoding="UTF-8"?>')
+  [void]$sb.AppendLine('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+  foreach ($p in ($pages | Sort-Object Url)) {
+    [void]$sb.AppendLine("  <url><loc>$(Enc ($base + $p.Url))</loc></url>")
+  }
+  [void]$sb.AppendLine('</urlset>')
+  Write-Text (Join-Path $out 'sitemap.xml') $sb.ToString()
+  Write-Text (Join-Path $out 'robots.txt') "User-agent: *`nAllow: /`n`nSitemap: $base/sitemap.xml`n"
+  "Sitemap: $($pages.Count) URLs ($base)"
 }
 
 # --- report -----------------------------------------------------------------------------

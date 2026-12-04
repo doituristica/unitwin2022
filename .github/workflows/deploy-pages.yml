@@ -35,8 +35,10 @@ jobs:
 
       - name: Zgradi stran
         shell: pwsh
-        # build.ps1 vrne izhodno kodo 1, ce najde pokvarjeno notranjo povezavo
-        run: ./tools/build.ps1 -BasePath '${{ steps.pages.outputs.base_path }}'
+        # build.ps1 vrne izhodno kodo 1, ce najde pokvarjeno notranjo povezavo,
+        # povezavo na neobstojeco stran (-Strict) ali preusmeritev brez cilja.
+        # -SiteUrl (polni naslov strani) omogoci sitemap.xml in robots.txt.
+        run: ./tools/build.ps1 -Strict -BasePath '${{ steps.pages.outputs.base_path }}' -SiteUrl '${{ steps.pages.outputs.base_url }}'
 
       - name: Zapakiraj mapo site/
         if: github.event_name != 'pull_request'
