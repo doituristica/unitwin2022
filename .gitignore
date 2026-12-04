@@ -1,0 +1,11 @@
+# Zgrajena stran - nastane z tools\build.ps1 (lokalno) oziroma v GitHub Actions.
+/site/
+
+# Zacasne datoteke
+*.tmp
+*.log
+Thumbs.db
+.DS_Store
+
+# Lokalne nastavitve Claude Code
+.claude/settings.local.json
