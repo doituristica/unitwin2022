@@ -88,5 +88,8 @@
       "en": { "title": "News", "url": "/en/news/" }
     }
   ],
-  "redirects": {}
+  "redirects": {
+    "/en/phd-workshop/618-phd-workshop/": "/en/phd-workshop/",
+    "/si/doktorska-delavnica/618-phd-workshop/": "/si/doktorska-delavnica/"
+  }
 }
