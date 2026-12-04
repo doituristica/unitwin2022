@@ -1,0 +1,59 @@
+# Ob vsakem pushu na main zgradi stran (tools/build.ps1) in jo objavi na GitHub Pages.
+# Pri pull requestih samo zgradi in preveri povezave, ne objavi.
+#
+# Pot strani (base path) prebere iz nastavitev Pages: na doituristica.github.io/unitwin2022/
+# je "/unitwin2022", ko je nastavljena lastna domena, je prazna.
+
+name: Gradnja in objava
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prevzemi repozitorij
+        uses: actions/checkout@v4
+
+      - name: Pripravi Pages
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Zgradi stran
+        shell: pwsh
+        run: |
+          $out = ./tools/build.ps1 -BasePath '${{ steps.pages.outputs.base_path }}' 3>&1
+          $out
+          if ($out -match 'broken internal links') { Write-Error 'Najdene so pokvarjene notranje povezave.'; exit 1 }
+
+      - name: Zapakiraj mapo site/
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Objavi
+        id: deployment
+        uses: actions/deploy-pages@v4

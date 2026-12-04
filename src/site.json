@@ -1,0 +1,93 @@
+{
+  "siteTitle": {
+    "si": "7. UNESCO UNITWIN konferenca 2022",
+    "en": "7th UNESCO UNITWIN Conference 2022"
+  },
+  "strings": {
+    "si": {
+      "home": "Domov",
+      "menu": "Meni",
+      "skip": "Preskoči na vsebino",
+      "archive": "Arhiv konference, Portorož, 15.–20. maj 2022. Stran se ne posodablja več.",
+      "otherLang": "English",
+      "notFoundTitle": "Stran ne obstaja",
+      "notFoundText": "Iskane strani v arhivu ni. Nekatere strani izvirne spletne strani (npr. oddaja prispevkov in registracija) po koncu konference niso bile ohranjene.",
+      "notFoundBack": "Na domačo stran",
+      "address": "Univerza na Primorskem<br>Fakulteta za turistične študije – Turistica<br>(UP FTŠ Turistica)<br>Obala 11a, 6320 Portorož, Slovenija<br>Tel.: +386 5 617 70 00<br>E-pošta: <a href=\"mailto:info@fts.upr.si\">info@fts.upr.si</a>",
+      "credit": "Arhivska različica spletne strani konference. Izvirno stran je izdelal NGN.SI."
+    },
+    "en": {
+      "home": "Home",
+      "menu": "Menu",
+      "skip": "Skip to content",
+      "archive": "Conference archive, Portorož, 15–20 May 2022. This site is no longer updated.",
+      "otherLang": "Slovenščina",
+      "notFoundTitle": "Page not found",
+      "notFoundText": "This page is not part of the archive. Some pages of the original website (e.g. submission and registration) were not preserved after the conference.",
+      "notFoundBack": "Back to home page",
+      "address": "University of Primorska<br>Faculty of Tourism Studies – Turistica<br>(UP FTŠ Turistica)<br>Obala 11a, SI-6320 Portorož, Slovenia<br>Tel.: +386 5 617 70 00<br>E-mail: <a href=\"mailto:info@fts.upr.si\">info@fts.upr.si</a>",
+      "credit": "Archived version of the conference website. Original website by NGN.SI."
+    }
+  },
+  "social": [
+    { "name": "Facebook", "url": "https://www.facebook.com/Unesco-Unitwin-Conference-2022-103269512152140/" },
+    { "name": "Instagram", "url": "https://www.instagram.com/uu22_uportorose/" }
+  ],
+  "nav": [
+    {
+      "key": "about",
+      "si": { "title": "O nas", "url": "/si/about-us/" },
+      "en": { "title": "About", "url": "/en/about/" },
+      "children": [
+        { "key": "about/network", "si": { "title": "UNESCO UNITWIN mreža", "url": "/si/about-us/word-from-the-dean/" }, "en": { "title": "The UNESCO UNITWIN network", "url": "/en/about/the-unesco-unitwin-network/" } },
+        { "key": "about/conference", "si": { "title": "O konferenci", "url": "/si/about-us/9-/" }, "en": { "title": "About the conference", "url": "/en/about/about-the-conference/" } },
+        { "key": "about/call", "si": { "title": "Poziv k oddaji prispevkov", "url": "/si/about-us/history/" }, "en": { "title": "Call for Papers", "url": "/en/about/goals-amp-objectives/" } },
+        { "key": "about/why-up", "si": { "title": "Zakaj Univerza na Primorskem?", "url": "/si/about-us/general-information/" }, "en": { "title": "Why the University of Primorska, Slovenia?", "url": "/en/about/why-the-university-of-primorska-slovenia/" } },
+        { "key": "about/topics", "si": { "title": "Teme", "url": "/si/about-us/study/" }, "en": { "title": "Topics", "url": "/en/about/topics-/" } }
+      ]
+    },
+    {
+      "key": "program",
+      "si": { "title": "Program", "url": "/si/research/" },
+      "en": { "title": "Program", "url": "/en/programme/" }
+    },
+    {
+      "key": "phd",
+      "si": { "title": "Doktorska delavnica", "url": "/si/doktorska-delavnica/" },
+      "en": { "title": "PhD Workshop", "url": "/en/phd-workshop/" }
+    },
+    {
+      "key": "venue",
+      "si": { "title": "Lokacija", "url": "/si/lokacija/" },
+      "en": { "title": "Venue", "url": "/en/268-venue/" },
+      "children": [
+        { "key": "venue/location", "si": { "title": "Lokacija", "url": "/si/lokacija/cooperation/" }, "en": { "title": "Location", "url": "/en/268-venue/venue/" } },
+        { "key": "venue/accommodation", "si": { "title": "Namestitev", "url": "/si/lokacija/namestitev/" }, "en": { "title": "Accommodation", "url": "/en/268-venue/accomodation/" } },
+        { "key": "venue/travel", "en": { "title": "Travel", "url": "/en/268-venue/travel/" } },
+        { "key": "venue/info", "en": { "title": "Info for participants", "url": "/en/268-venue/info-for-participants/" } }
+      ]
+    },
+    {
+      "key": "organization",
+      "si": { "title": "Organizacija", "url": "/si/258-news/" },
+      "en": { "title": "Organization", "url": "/en/organization/" },
+      "children": [
+        { "key": "organization/committee", "si": { "title": "Organizacijski odbor", "url": "/si/258-news/251-/" }, "en": { "title": "Organizing committee", "url": "/en/organization/organising-committee/" } },
+        { "key": "organization/scientific", "si": { "title": "Programski odbor", "url": "/si/258-news/programski-odbor/" }, "en": { "title": "Scientific Committee", "url": "/en/organization/programme-committee/" } },
+        { "key": "organization/contact", "si": { "title": "Kontakt", "url": "/si/258-news/kontakt/" }, "en": { "title": "Contact", "url": "/en/organization/contact-/" } },
+        { "key": "organization/sponsors", "si": { "title": "Sponzorji", "url": "/si/258-news/sponzorji/" }, "en": { "title": "Many thanks to our sponsors", "url": "/en/organization/many-thanks-to-our-sponsors/" } }
+      ]
+    },
+    {
+      "key": "partners",
+      "si": { "title": "Partnerji", "url": "/si/covid-19-info-centre/" },
+      "en": { "title": "Partners", "url": "/en/partners-/" }
+    },
+    {
+      "key": "news",
+      "si": { "title": "Novice", "url": "/si/news/" },
+      "en": { "title": "News", "url": "/en/news/" }
+    }
+  ],
+  "redirects": {}
+}
