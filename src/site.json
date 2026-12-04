@@ -42,7 +42,6 @@
         { "key": "about/network", "si": { "title": "UNESCO UNITWIN mreža", "url": "/si/about-us/word-from-the-dean/" }, "en": { "title": "The UNESCO UNITWIN network", "url": "/en/about/the-unesco-unitwin-network/" } },
         { "key": "about/conference", "si": { "title": "O konferenci", "url": "/si/about-us/9-/" }, "en": { "title": "About the conference", "url": "/en/about/about-the-conference/" } },
         { "key": "about/call", "si": { "title": "Poziv k oddaji prispevkov", "url": "/si/about-us/history/" }, "en": { "title": "Call for Papers", "url": "/en/about/goals-amp-objectives/" } },
-        { "key": "about/why-up", "si": { "title": "Zakaj Univerza na Primorskem?", "url": "/si/about-us/general-information/" }, "en": { "title": "Why the University of Primorska, Slovenia?", "url": "/en/about/why-the-university-of-primorska-slovenia/" } },
         { "key": "about/topics", "si": { "title": "Teme", "url": "/si/about-us/study/" }, "en": { "title": "Topics", "url": "/en/about/topics-/" } }
       ]
     },

@@ -15,7 +15,8 @@
 #                         title: Page title
 #                         key: about/network      (same key in both languages)
 #                         parent: news            (optional, for pages not in the menu)
-#                         layout: home            (optional; home = no title banner)
+#                         layout: home            (optional; home = no title banner,
+#                                                  section = adds tiles to the child pages)
 #                         description: ...        (optional)
 #                         -->
 #   src\assets\         copied as is to site\assets\
@@ -204,6 +205,21 @@ function Resolve-Links([string]$html, [string]$where) {
   })
 }
 
+function Build-SectionTiles($page) {
+  # layout: section -> tiles linking to the existing child pages of this menu item
+  $trail = Get-Trail $page.Key
+  if (-not $trail.Count) { return '' }
+  $node = $trail[$trail.Count - 1]
+  $links = @()
+  foreach ($ch in @($node.children)) {
+    if ($ch -and $ch.($page.Lang) -and ($byUrl.ContainsKey($ch.($page.Lang).url))) {
+      $links += "<a href=`"$($ch.($page.Lang).url)`">$(Enc $ch.($page.Lang).title)</a>"
+    }
+  }
+  if (-not $links.Count) { return '' }
+  return '<nav class="section-tiles">' + ($links -join '') + '</nav>'
+}
+
 function Render([hashtable]$v) {
   $html = $layout
   foreach ($k in $v.Keys) { $html = $html.Replace('{{' + $k + '}}', [string]$v[$k]) }
@@ -243,7 +259,8 @@ foreach ($p in $pages) {
     SOCIAL = $socialHtml; LANGSWITCH = $langSwitch
     SITE_TITLE = Enc $siteTitle; HOME_URL = "/$($p.Lang)/"
     NAV = Build-Nav $p.Lang $p
-    BANNER = $banner; CONTENT = $p.Body
+    BANNER = $banner
+    CONTENT = $(if ($p.Layout -eq 'section') { $p.Body + "`n" + (Build-SectionTiles $p) } else { $p.Body })
     ADDRESS = $s.address; CREDIT = $s.credit
   }
   $html = Resolve-Links $html $p.Url
