@@ -166,6 +166,11 @@ p { margin: 0 0 1em; }
 @media (max-width: 991px) { .section-tiles { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
 @media (max-width: 600px) { .section-tiles { grid-template-columns: 1fr; } }
 
+.figure { margin: 1.5em 0 2em; }
+.figure img { display: block; max-width: 100%; height: auto; }
+.figure figcaption { font-size: 14px; font-style: italic; margin-top: 8px; }
+.content ol ol, .content ul ul { margin: .4em 0 .6em; }
+
 /* program: priloge v vrsti, plenarna zasedanja, zivljenjepisi */
 .files-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 2em; }
 .files-row .files { margin: 0; }
